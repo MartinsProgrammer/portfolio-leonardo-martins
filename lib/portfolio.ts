@@ -21,7 +21,7 @@ export const skills = [
 ];
 
 type CaseText = { category: string; summary: string; problem: string; work: string[]; alt?: string };
-type Project = { slug: string; title: string; image?: { src: string; width: number; height: number }; stack: string[]; pt: CaseText; en: CaseText };
+type Project = { kind?: "internship"; slug: string; title: string; image?: { src: string; width: number; height: number }; stack: string[]; pt: CaseText; en: CaseText };
 export const projects: Project[] = [
   {
     slug: "nexo", title: "NEXO", image: { src: "/images/nexo-mockup.webp", width: 1200, height: 1000 },
@@ -39,6 +39,25 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Jetpack Compose"],
     pt: { category: "Aplicação Android", summary: "Uma aplicação de segurança pessoal com um fluxo discreto de SOS.", problem: "Reduzir o número de passos para preparar um pedido de ajuda a contactos de confiança.", work: ["Fluxo SOS com SMS e localização.", "Exploração de um gesto com os botões de volume.", "A entrega de eventos depende do estado do Android; não é garantida com o ecrã desligado."], alt: "Capturas reais da aplicação Android NORA" },
     en: { category: "Android app", summary: "A personal safety app with a discreet SOS flow.", problem: "Reduce the number of steps needed to ask trusted contacts for help.", work: ["SOS flow using SMS and location.", "Exploration of a gesture using the volume buttons.", "Input delivery depends on the state of Android; it is not guaranteed with the display off."], alt: "Screenshots of the NORA Android app" },
+  },
+  {
+    slug: "civilconnect", title: "CivilConnect", kind: "internship",
+    image: { src: "/images/civilconnect-mockup.webp", width: 1200, height: 1000 },
+    stack: ["Flutter", "Dart", "APIs REST"],
+    pt: {
+      category: "Proteção Civil de Santo Tirso",
+      summary: "Aplicação móvel que reúne informação e serviços de proteção civil para a população de Santo Tirso.",
+      problem: "Reunir informação útil, como avisos, risco de incêndio e contactos de emergência, e dar à população um canal para reportar ocorrências.",
+      work: ["Desenvolvida durante o estágio no Serviço Municipal de Proteção Civil.", "Informação sobre incêndios, risco, queimas, meteorologia e avisos.", "Reporte de ninhos de vespa velutina e gestão de conteúdos e reportes no backoffice."],
+      alt: "Capturas reais da aplicação CivilConnect, com o ecrã inicial e o menu principal",
+    },
+    en: {
+      category: "Santo Tirso Civil Protection",
+      summary: "A mobile app bringing civil protection information and services together for residents of Santo Tirso.",
+      problem: "Put alerts, wildfire risk and emergency contacts in one place and give residents a channel for reporting incidents.",
+      work: ["Developed during an internship with the municipal civil protection service.", "Information on wildfires, fire risk, legal burns, weather and alerts.", "Reports of Asian hornet nests, with a back office for managing content and reports."],
+      alt: "CivilConnect app screenshots showing the start screen and main menu",
+    },
   },
 ];
 export const projectPath = (locale: Locale, slug: string) => locale === "pt" ? `/projetos/${slug}/` : `/en/projects/${slug}/`;
@@ -72,7 +91,7 @@ export const copy = {
     role: "Desenvolvimento web e mobile", location: "Santo Tirso, Portugal",
     heading: ["Software para resolver", "problemas reais."],
     intro: "Desenvolvo websites, aplicações móveis e sistemas de gestão. Conhece o meu trabalho ou fala comigo sobre o teu projeto.",
-    seeProjects: "Ver projetos", speak: "Falar comigo", selected: "Trabalhos selecionados", case: "Ler estudo de caso", personal: "Projeto próprio",
+    seeProjects: "Ver projetos", speak: "Falar comigo", selected: "Trabalhos selecionados", case: "Ler estudo de caso", personal: "Projeto próprio", internship: "Projeto de estágio",
     servicesTitle: "O que posso desenvolver", servicesList: [
       ["Websites institucionais", "Sites responsivos com uma estrutura clara, pensados para apresentar a atividade e facilitar o contacto."],
       ["Aplicações móveis", "Interfaces e fluxos para Android e protótipos que permitem testar uma ideia antes de a ampliar."],
@@ -90,7 +109,7 @@ export const copy = {
     role: "Web and mobile development", location: "Santo Tirso, Portugal",
     heading: ["Software for", "real-world problems."],
     intro: "I build websites, mobile apps and management software. Explore my work or get in touch about your project.",
-    seeProjects: "View projects", speak: "Get in touch", selected: "Selected work", case: "Read case study", personal: "Independent project",
+    seeProjects: "View projects", speak: "Get in touch", selected: "Selected work", case: "Read case study", personal: "Independent project", internship: "Internship project",
     servicesTitle: "What I can build", servicesList: [
       ["Organisational websites", "Responsive, clearly structured websites that explain what you do and make it easy to get in touch."],
       ["Mobile applications", "Android interfaces and user flows, plus prototypes that help test an idea before expanding it."],
@@ -98,11 +117,11 @@ export const copy = {
     ],
     aboutTitle: "About me", aboutText: "I'm Leonardo Martins, a web and mobile developer from Santo Tirso, Portugal. I enjoy turning everyday processes into clear, usable software.",
     education: "Education", course: "Vocational qualification in IT Systems Management and Programming", school: "Escola Profissional de Serviços Cidenai · 2022–2025",
-    experience: "Experience", skills: "Skills", cv: "Download CV",
+    experience: "Experience", skills: "Skills", cv: "Download CV (Portuguese)",
     contactTitle: "Let's talk about your project", contactText: "Tell me what you would like to build or improve. For recruitment, you can also reach me on LinkedIn.",
     problem: "The problem", contribution: "What I worked on", stack: "Technologies", back: "All projects",
   },
 } as const;
 
-// Only add files here after a public version has been approved.
-export const publicCv: Partial<Record<Locale, string>> = {};
+// Only the approved public copy goes into the static export. It is in Portuguese.
+export const publicCv = "/cv/Leonardo-Martins-PT.pdf";

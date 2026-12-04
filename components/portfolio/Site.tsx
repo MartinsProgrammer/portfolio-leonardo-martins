@@ -21,7 +21,7 @@ export function Shell({ locale, slug, children }: { locale: Locale; slug?: strin
     <main id="conteudo" tabIndex={-1}>{children}</main>
     <footer className="site-footer frame">
       <span>Leonardo Martins · {t.role}</span>
-      <div><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a>{publicCv[locale] && <a href={asset(publicCv[locale]!)} download>{t.cv}</a>}</div>
+      <div><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href={asset(publicCv)} hrefLang="pt-PT" download>{t.cv}</a></div>
     </footer>
   </>;
 }
@@ -44,7 +44,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
       <div className="actions">
         <a className="button primary" href="#projetos">{t.seeProjects} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 2.5v10m-4-4 4 4 4-4" /></svg></a>
         <a className="button" href="#contacto">{t.speak}</a>
-        {publicCv[locale] && <a className="button" href={asset(publicCv[locale]!)} download>{t.cv}</a>}
+        <a className="button" href={asset(publicCv)} hrefLang="pt-PT" download>{t.cv}</a>
       </div>
     </section>
     <section className="section frame" id="projetos">
@@ -86,7 +86,7 @@ export function CaseStudy({ locale, project }: { locale: Locale; project: NonNul
   return <Shell locale={locale} slug={project.slug}>
     <article className="frame case">
       <a className="text-link back" href={`${asset(homePath[locale])}#projetos`}>← {t.back}</a>
-      <p className="eyebrow">{data.category} / {t.personal}</p>
+      <p className="eyebrow">{data.category} / {project.kind === "internship" ? t.internship : t.personal}</p>
       <h1>{project.title}</h1><p className="hero-intro">{data.summary}</p>
       <div className={`case-art project-art project-${project.slug}`}><ProjectArt project={project} locale={locale}/></div>
       <div className="case-details"><section><h2>{t.problem}</h2><p>{data.problem}</p></section>

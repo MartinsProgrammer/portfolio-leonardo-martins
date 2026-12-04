@@ -6,7 +6,7 @@ import { gzipSync } from "node:zlib";
 const base = "/portfolio-leonardo-martins";
 const origin = "https://martinsprogrammer.github.io";
 const root = resolve("out");
-const slugs = ["nexo", "marcly", "nora"];
+const slugs = ["nexo", "marcly", "nora", "civilconnect"];
 const pairs = [["/", "/en/"], ...slugs.map(slug => [`/projetos/${slug}/`, `/en/projects/${slug}/`])];
 const doNotPublish = /\bMANZANA\b|\+351\s*932|formsubmit\.co/i;
 const attr = (tag, name) => tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
@@ -30,6 +30,12 @@ for (const pair of pairs) for (const [index, path] of pair.entries()) {
   }
   assert.doesNotMatch(html, doNotPublish, path);
   assert.doesNotMatch(html, /<canvas\b/, path);
+  const cvLinks = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => attr(tag,"href") === base + "/cv/Leonardo-Martins-PT.pdf");
+  assert(cvLinks.length >= 1 && cvLinks.every(([tag]) => /\sdownload(?:=|\s|>)/.test(tag) && attr(tag,"hrefLang") === "pt-PT"), `Valid downloadable CV required on ${path}`);
+  if (path.includes("civilconnect")) {
+    assert.match(html, index === 0 ? /Projeto de estágio/ : /Internship project/);
+    assert.doesNotMatch(html, /Projeto próprio|Independent project/);
+  }
   // The accessible name must contain the control's visible language code.
   for (const [label, code] of [["PT: Português","PT"],["EN: English","EN"]]) {
     const anchors = [...html.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)];
@@ -52,4 +58,8 @@ for (const pair of pairs) for (const [index, path] of pair.entries()) {
 }
 const sitemap = readFileSync(file("/sitemap.xml"), "utf8");
 for (const path of pairs.flat()) assert(sitemap.includes(`<loc>${origin}${base}${path}</loc>`), `Missing sitemap entry: ${path}`);
-console.log("PASS sitemap: 8 URLs PT/EN");
+console.log("PASS sitemap: 10 URLs PT/EN");
+
+const cv = readFileSync(file("/cv/Leonardo-Martins-PT.pdf"));
+assert.equal(cv.subarray(0,5).toString(), "%PDF-");
+console.log("PASS CV público: PDF local ligado em PT e EN");

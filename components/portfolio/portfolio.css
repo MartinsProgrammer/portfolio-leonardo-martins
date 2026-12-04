@@ -57,6 +57,7 @@ h3 { font-size: 1.32rem; letter-spacing: -.035em; }
 .project-art img { display: block; inline-size: 100%; max-inline-size: 34rem; block-size: clamp(10rem, 28vw, 19rem); object-fit: contain; padding: .75rem 1rem; }
 .project-marcly .project-art, .project-art.project-marcly { background: #242a36; }
 .project-nora .project-art, .project-art.project-nora { background: #332627; }
+.project-civilconnect .project-art, .project-art.project-civilconnect { background: #202b34; }
 .wordmark { padding: 1rem; color: #e6e9f2; font: 650 clamp(2rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -.08em; }
 .wordmark span span { color: var(--lime); }
 .text-link { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; color: var(--lime); font-weight: 650; text-decoration-thickness: .075em; text-underline-offset: .22em; }
