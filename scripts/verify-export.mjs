@@ -30,6 +30,12 @@ for (const pair of pairs) for (const [index, path] of pair.entries()) {
   }
   assert.doesNotMatch(html, doNotPublish, path);
   assert.doesNotMatch(html, /<canvas\b/, path);
+  // The accessible name must contain the control's visible language code.
+  for (const [label, code] of [["PT: Português","PT"],["EN: English","EN"]]) {
+    const anchors = [...html.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)];
+    assert(anchors.some(([, attributes, text]) => attr(attributes,"aria-label") === label && text === code), `Language label does not match the visible text on ${path}: ${code}`);
+  }
+
   for (const [tag] of html.matchAll(/<(?:a|link|script|img)\b[^>]*>/g)) {
     const url = attr(tag,"href") ?? attr(tag,"src");
     if (!url || /^(https?:|mailto:|data:)/.test(url)) continue;

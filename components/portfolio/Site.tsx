@@ -15,7 +15,7 @@ export function Shell({ locale, slug, children }: { locale: Locale; slug?: strin
         <a href={`${home}#sobre`}>{t.about}</a><a href={`${home}#contacto`}>{t.contact}</a>
       </nav>
       <nav className="languages" aria-label={t.switcher}>
-        {(["pt","en"] as const).map(l => <a key={l} href={langHref(l)} lang={htmlLanguage[l]} hrefLang={htmlLanguage[l]} aria-current={locale === l ? "page" : undefined} aria-label={l === "pt" ? "Português" : "English"}>{l.toUpperCase()}</a>)}
+        {(["pt","en"] as const).map(l => <a key={l} href={langHref(l)} lang={htmlLanguage[l]} hrefLang={htmlLanguage[l]} aria-current={locale === l ? "page" : undefined} aria-label={l === "pt" ? "PT: Português" : "EN: English"}>{l.toUpperCase()}</a>)}
       </nav>
     </header>
     <main id="conteudo" tabIndex={-1}>{children}</main>
