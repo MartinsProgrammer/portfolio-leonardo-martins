@@ -42,7 +42,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
       <h1>{t.heading[0]}<br />{t.heading[1]}</h1>
       <p className="hero-intro">{t.intro}</p>
       <div className="actions">
-        <a className="button primary" href="#projetos">{t.seeProjects} <span aria-hidden="true">↘</span></a>
+        <a className="button primary" href="#projetos">{t.seeProjects} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 2.5v10m-4-4 4 4 4-4" /></svg></a>
         <a className="button" href="#contacto">{t.speak}</a>
         {publicCv[locale] && <a className="button" href={asset(publicCv[locale]!)} download>{t.cv}</a>}
       </div>
