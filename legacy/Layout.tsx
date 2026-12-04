@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Sora } from "next/font/google";
 import { asset } from "@/lib/data";
-import "./globals.css";
+import "@/app/globals.css";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", weight: ["300", "400", "600", "700"] });
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
