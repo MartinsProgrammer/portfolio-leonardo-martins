@@ -9,7 +9,10 @@ export function Shell({ locale, slug, children }: { locale: Locale; slug?: strin
   return <>
     <a className="skip" href="#conteudo">{t.skip}</a>
     <header className="site-header frame">
-      <a className="brand" href={home}><span aria-hidden="true">LM</span><strong>Leonardo Martins</strong></a>
+      <a className="brand" href={home}>
+        <img className="brand-mark" src={asset("/icon.svg")} width={42} height={42} alt="" decoding="async" />
+        <strong>Leonardo Martins</strong>
+      </a>
       <nav className="site-nav" aria-label={t.nav}>
         <a href={`${home}#projetos`}>{t.projects}</a><a href={`${home}#servicos`}>{t.services}</a>
         <a href={`${home}#sobre`}>{t.about}</a><a href={`${home}#contacto`}>{t.contact}</a>

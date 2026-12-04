@@ -30,6 +30,12 @@ for (const pair of pairs) for (const [index, path] of pair.entries()) {
   }
   assert.doesNotMatch(html, doNotPublish, path);
   assert.doesNotMatch(html, /<canvas\b/, path);
+  const iconPath = base + "/icon.svg";
+  const icons = [...html.matchAll(/<link\b[^>]*>/g)].map(([tag]) => tag).filter(tag => attr(tag,"rel") === "icon");
+  assert(icons.some(tag => (attr(tag,"href") ?? "").split("?")[0] === iconPath), `Missing LM favicon on ${path}`);
+  const brand = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag).find(tag => attr(tag,"class") === "brand-mark");
+  assert(brand && attr(brand,"src") === iconPath && attr(brand,"alt") === "", `Invalid decorative LM logo on ${path}`);
+
   const cvLinks = [...html.matchAll(/<a\b[^>]*>/g)].filter(([tag]) => attr(tag,"href") === base + "/cv/Leonardo-Martins-PT.pdf");
   assert(cvLinks.length >= 1 && cvLinks.every(([tag]) => /\sdownload(?:=|\s|>)/.test(tag) && attr(tag,"hrefLang") === "pt-PT"), `Valid downloadable CV required on ${path}`);
   if (path.includes("civilconnect")) {
@@ -63,3 +69,8 @@ console.log("PASS sitemap: 10 URLs PT/EN");
 const cv = readFileSync(file("/cv/Leonardo-Martins-PT.pdf"));
 assert.equal(cv.subarray(0,5).toString(), "%PDF-");
 console.log("PASS CV público: PDF local ligado em PT e EN");
+
+const lmMark = readFileSync(file("/icon.svg"), "utf8");
+assert.match(lmMark, /monograma LM/);
+assert.match(lmMark, /#CEF85B/i);
+console.log("PASS monograma LM: cabeçalho e favicon em todas as páginas");

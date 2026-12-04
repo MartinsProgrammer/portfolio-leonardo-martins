@@ -26,7 +26,7 @@ section[id], div[id] { scroll-margin-top: 1.5rem; }
 .skip:focus { transform: none; }
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 5rem; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; font-size: .91rem; }
-.brand span { display: grid; place-items: center; background: var(--lime); color: var(--bg); width: 2.25rem; height: 2.25rem; border-radius: .4rem; font: 700 .88rem/1 var(--mono); }
+.brand-mark { display: block; flex: none; }
 .site-nav, .languages { display: flex; align-items: center; gap: .8rem; }
 .site-nav { gap: clamp(.78rem, 2.2vw, 2rem); margin-inline-start: auto; }
 .site-nav a, .languages a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; color: var(--muted); font-size: .88rem; transition: color var(--motion); }
